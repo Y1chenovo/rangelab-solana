@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   RangeLab v5.0 — Commercial 3-Column Solana CLMM & Risk Terminal
+   Obsidian Pro Dark (default) + Institutional Alabaster Light
+   Signature Mint-Emerald (#1AD6A5) Brand System — Zero Open-Source Blue
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --rl-gutter: #050608;
+  --rl-canvas: #080a0f;
+  --rl-sidebar: #0d1016;
+  --rl-panel: #0e1118;
+  --rl-surface: #151923;
+  --rl-hover: #1b212e;
+  --rl-active-row: rgba(26, 214, 165, 0.085);
+  --rl-header: #0b0d13;
+  --rl-popover: #161a24;
+
+  --rl-text: #f2f4f8;
+  --rl-text-sec: #9aa3b4;
+  --rl-text-muted: #656e82;
+
+  --rl-border: rgba(255, 255, 255, 0.068);
+  --rl-border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Signature Institutional Mint-Emerald */
+  --rl-accent: #1ad6a5;
+  --rl-accent-text: #041510;
+  --rl-accent-bg: rgba(26, 214, 165, 0.11);
+  --rl-accent-border: rgba(26, 214, 165, 0.34);
+
+  --rl-pos: #18c98f;
+  --rl-pos-bg: rgba(24, 201, 143, 0.11);
+  --rl-pos-border: rgba(24, 201, 143, 0.28);
+
+  --rl-warn: #f2b643;
+  --rl-warn-bg: rgba(242, 182, 67, 0.11);
+  --rl-warn-border: rgba(242, 182, 67, 0.28);
+
+  --rl-neg: #f24e5e;
+  --rl-neg-bg: rgba(242, 78, 94, 0.11);
+  --rl-neg-border: rgba(242, 78, 94, 0.28);
+
+  --rl-grid: rgba(255, 255, 255, 0.045);
+  --rl-axis: #6b7488;
+  --rl-band-fill: #1ad6a5;
+  --rl-vol-bar: rgba(148, 163, 184, 0.2);
+
+  --rl-shadow-popover: 0 10px 28px rgba(0, 0, 0, 0.5), 0 28px 56px -12px rgba(0, 0, 0, 0.72);
+  --rl-shimmer-a: #141821;
+  --rl-shimmer-b: #1e2432;
+}
+
+[data-theme="light"] {
+  --rl-gutter: #e2e6ee;
+  --rl-canvas: #f4f6f9;
+  --rl-sidebar: #ffffff;
+  --rl-panel: #ffffff;
+  --rl-surface: #f7f8fb;
+  --rl-hover: #eef1f6;
+  --rl-active-row: rgba(13, 148, 136, 0.075);
+  --rl-header: #ffffff;
+  --rl-popover: #ffffff;
+
+  --rl-text: #0f172a;
+  --rl-text-sec: #475569;
+  --rl-text-muted: #7c8798;
+
+  --rl-border: rgba(15, 23, 42, 0.08);
+  --rl-border-strong: rgba(15, 23, 42, 0.16);
+
+  /* Deep Refined Institutional Teal-Emerald */
+  --rl-accent: #0d9488;
+  --rl-accent-text: #ffffff;
+  --rl-accent-bg: rgba(13, 148, 136, 0.09);
+  --rl-accent-border: rgba(13, 148, 136, 0.28);
+
+  --rl-pos: #059669;
+  --rl-pos-bg: rgba(5, 150, 105, 0.09);
+  --rl-pos-border: rgba(5, 150, 105, 0.25);
+
+  --rl-warn: #d97706;
+  --rl-warn-bg: rgba(217, 119, 6, 0.09);
+  --rl-warn-border: rgba(217, 119, 6, 0.25);
+
+  --rl-neg: #dc2626;
+  --rl-neg-bg: rgba(220, 38, 38, 0.08);
+  --rl-neg-border: rgba(220, 38, 38, 0.24);
+
+  --rl-grid: rgba(15, 23, 42, 0.055);
+  --rl-axis: #7a8599;
+  --rl-band-fill: #0d9488;
+  --rl-vol-bar: rgba(100, 116, 139, 0.16);
+
+  --rl-shadow-popover: 0 6px 16px rgba(15, 23, 42, 0.06), 0 20px 40px -8px rgba(15, 23, 42, 0.14);
+  --rl-shimmer-a: #eef1f5;
+  --rl-shimmer-b: #f8f9fb;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--rl-gutter);
+    color: var(--rl-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.desk-panel {
+  background-color: var(--rl-panel);
+  border: 1px solid var(--rl-border);
+}
+
+.desk-surface {
+  background-color: var(--rl-surface);
+  border: 1px solid var(--rl-border);
+}
+
+.rl-popover {
+  background-color: var(--rl-popover);
+  border: 1px solid var(--rl-border-strong);
+  box-shadow: var(--rl-shadow-popover);
+  animation: rlPopIn 140ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.rl-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--rl-shimmer-a) 25%,
+    var(--rl-shimmer-b) 50%,
+    var(--rl-shimmer-a) 75%
+  );
+  background-size: 200% 100%;
+  animation: rlShimmer 1.35s ease-in-out infinite;
+}
+
+@keyframes rlPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rlShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Precision exchange slider */
+input[type="range"].quant-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--rl-border-strong);
+  outline: none;
+}
+
+input[type="range"].quant-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--rl-accent);
+  border: 2px solid var(--rl-panel);
+  box-shadow: 0 0 0 1px var(--rl-accent-border);
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+
+input[type="range"].quant-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+/* Hide native number input spin arrows */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Sleek terminal thin scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rl-border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rl-text-muted);
+}
