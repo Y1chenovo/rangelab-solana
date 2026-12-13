@@ -1018,7 +1018,7 @@ export function RangeLabTerminal() {
           Left Markets | Center Full-Flex Chart + Tabbed Dock | Right Full-Height Ticket
          ===================================================================== */}
       {activeTab === "backtest" && (
-        <div className="grid flex-1 min-h-0 grid-cols-1 gap-px bg-[var(--rl-gutter)] lg:grid-cols-[264px_minmax(0,1fr)_344px] xl:grid-cols-[288px_minmax(0,1fr)_368px] 2xl:grid-cols-[312px_minmax(0,1fr)_396px]">
+        <div className="grid flex-1 min-h-0 grid-cols-1 gap-px bg-[var(--rl-gutter)] lg:grid-cols-[244px_minmax(0,1fr)_324px] xl:grid-cols-[284px_minmax(0,1fr)_364px] 2xl:grid-cols-[312px_minmax(0,1fr)_396px]">
           {/* COLUMN 1: LEFT MARKETS RAIL */}
           {renderMarketsRail()}
 
@@ -1469,8 +1469,10 @@ export function RangeLabTerminal() {
                   ))}
                 </div>
 
-                <div className="hidden items-center gap-2 text-[11px] text-[var(--rl-text-muted)] sm:flex">
-                  {dockTab === "grid" && <span>{t.optHint}</span>}
+                <div className="hidden shrink-0 items-center gap-2 text-[11px] text-[var(--rl-text-muted)] xl:flex">
+                  {dockTab === "grid" && (
+                    <span className="hidden 2xl:inline">{t.optHint}</span>
+                  )}
                   {dockTab === "positions" && (
                     <button
                       type="button"
@@ -1501,8 +1503,8 @@ export function RangeLabTerminal() {
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colApr}</th>
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colIl}</th>
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colAlpha}</th>
-                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colMaxDd}</th>
-                            <th className="whitespace-nowrap px-3 py-2 text-right font-medium xl:px-4">{t.colTier}</th>
+                            <th className="hidden whitespace-nowrap px-2 py-2 text-right font-medium xl:table-cell xl:px-3">{t.colMaxDd}</th>
+                            <th className="hidden whitespace-nowrap px-3 py-2 text-right font-medium xl:table-cell xl:px-4">{t.colTier}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--rl-border)]">
@@ -1560,10 +1562,10 @@ export function RangeLabTerminal() {
                                   {row.netVsHodlUsd >= 0 ? "+" : ""}
                                   {formatUsd(row.netVsHodlUsd)}
                                 </td>
-                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text-sec)] xl:px-3">
+                                <td className="hidden whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text-sec)] xl:table-cell xl:px-3">
                                   -{row.maxDrawdownPct.toFixed(1)}%
                                 </td>
-                                <td className="whitespace-nowrap px-3 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)] xl:px-4">
+                                <td className="hidden whitespace-nowrap px-3 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)] xl:table-cell xl:px-4">
                                   {localizeRiskGrade(row.riskGrade, locale)}
                                 </td>
                               </tr>
