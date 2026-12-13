@@ -1503,8 +1503,8 @@ export function RangeLabTerminal() {
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colApr}</th>
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colIl}</th>
                             <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colAlpha}</th>
-                            <th className="hidden whitespace-nowrap px-2 py-2 text-right font-medium xl:table-cell xl:px-3">{t.colMaxDd}</th>
-                            <th className="hidden whitespace-nowrap px-3 py-2 text-right font-medium xl:table-cell xl:px-4">{t.colTier}</th>
+                            <th className="hidden whitespace-nowrap px-2 py-2 text-right font-medium 2xl:table-cell 2xl:px-3">{t.colMaxDd}</th>
+                            <th className="hidden whitespace-nowrap px-3 py-2 text-right font-medium 2xl:table-cell 2xl:px-4">{t.colTier}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--rl-border)]">
@@ -1562,10 +1562,10 @@ export function RangeLabTerminal() {
                                   {row.netVsHodlUsd >= 0 ? "+" : ""}
                                   {formatUsd(row.netVsHodlUsd)}
                                 </td>
-                                <td className="hidden whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text-sec)] xl:table-cell xl:px-3">
+                                <td className="hidden whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text-sec)] 2xl:table-cell 2xl:px-3">
                                   -{row.maxDrawdownPct.toFixed(1)}%
                                 </td>
-                                <td className="hidden whitespace-nowrap px-3 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)] xl:table-cell xl:px-4">
+                                <td className="hidden whitespace-nowrap px-3 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)] 2xl:table-cell 2xl:px-4">
                                   {localizeRiskGrade(row.riskGrade, locale)}
                                 </td>
                               </tr>
