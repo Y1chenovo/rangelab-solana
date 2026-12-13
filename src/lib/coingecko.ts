@@ -154,6 +154,14 @@ function getDexLaunchUrl(dex: string, poolAddr: string, baseMint: string): strin
   return `https://www.geckoterminal.com/solana/pools/${poolAddr}`;
 }
 
+function sanitizeImageUrl(url?: string | null): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!/^https?:\/\//i.test(trimmed)) return null;
+  if (/missing[_-]?/i.test(trimmed)) return null;
+  return trimmed;
+}
+
 function parsePool(
   raw: RawPool,
   tokenMap: Map<string, RawToken>
@@ -206,16 +214,8 @@ function parsePool(
     quoteSymbol,
     baseMint,
     quoteMint,
-    baseImageUrl:
-      baseTok?.attributes?.image_url &&
-      baseTok.attributes.image_url !== "missing.png"
-        ? baseTok.attributes.image_url
-        : null,
-    quoteImageUrl:
-      quoteTok?.attributes?.image_url &&
-      quoteTok.attributes.image_url !== "missing.png"
-        ? quoteTok.attributes.image_url
-        : null,
+    baseImageUrl: sanitizeImageUrl(baseTok?.attributes?.image_url),
+    quoteImageUrl: sanitizeImageUrl(quoteTok?.attributes?.image_url),
     dex,
     priceUsd: Number.isFinite(priceUsd) ? priceUsd : 0,
     priceChange24hPct:

@@ -47,7 +47,12 @@ function TokenCircle({
   const [c1, c2] = hashColors(symbol);
   const letters = symbol.replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "T";
 
-  if (imageUrl && failedUrl !== imageUrl) {
+  const isValidImg =
+    Boolean(imageUrl) &&
+    /^https?:\/\//i.test(imageUrl || "") &&
+    !/missing[_-]?/i.test(imageUrl || "");
+
+  if (isValidImg && imageUrl && failedUrl !== imageUrl) {
     return (
       <img
         src={imageUrl}

@@ -539,9 +539,16 @@ function simulateOverCandles(
   const netLpTotal = endingLpValueUsd + cumulativeFees;
   const netPnlUsd = netLpTotal - depositUsd;
   const netVsHodlUsd = netLpTotal - endingHodlValueUsd;
-  const rebalancedEndTotal = last ? last.rebalancedNetValueUsd : depositUsd;
-  const rebalancedNetPnlUsd = rebalancedEndTotal - depositUsd;
-  const rebalancedVsStaticUsd = rebalancedEndTotal - netLpTotal;
+  const rebalancedEndTotal =
+    rebalanceCount === 0
+      ? netLpTotal
+      : last
+        ? last.rebalancedNetValueUsd
+        : depositUsd;
+  const rebalancedNetPnlUsd =
+    rebalanceCount === 0 ? netPnlUsd : rebalancedEndTotal - depositUsd;
+  const rebalancedVsStaticUsd =
+    rebalanceCount === 0 ? 0 : rebalancedEndTotal - netLpTotal;
   const projectedAnnualFeeAprPct =
     depositUsd > 0 && windowHours > 0
       ? Math.min(

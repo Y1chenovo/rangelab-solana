@@ -58,8 +58,8 @@ export function CompactRiskTicket({
       return;
     }
     let cancelled = false;
+    setJupLoading(true);
     const timer = setTimeout(async () => {
-      setJupLoading(true);
       try {
         const res = await fetch(
           `/api/quote?mint=${encodeURIComponent(pool.baseMint)}&usd=${Math.round(

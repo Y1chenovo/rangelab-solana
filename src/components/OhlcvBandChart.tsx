@@ -197,7 +197,10 @@ export function OhlcvBandChart({
   const areaPath = `${linePath} L ${xOf(sorted.length - 1).toFixed(1)} ${(PAD_T + PLOT_H).toFixed(1)} L ${xOf(0).toFixed(1)} ${(PAD_T + PLOT_H).toFixed(1)} Z`;
 
   const xLabelIndices: number[] = [];
-  const xCount = Math.min(W >= 1150 ? 8 : W >= 780 ? 6 : 4, sorted.length);
+  const xCount = Math.min(
+    W >= 1150 ? 8 : W >= 780 ? 6 : W >= 480 ? 4 : 3,
+    sorted.length
+  );
   for (let i = 0; i < xCount; i++) {
     xLabelIndices.push(
       Math.round((i / Math.max(1, xCount - 1)) * (sorted.length - 1))

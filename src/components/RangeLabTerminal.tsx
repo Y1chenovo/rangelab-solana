@@ -1031,11 +1031,11 @@ export function RangeLabTerminal() {
               </div>
             )}
 
-            {/* 2A. 56px MARKET TICKER BAR */}
+            {/* 2A. RESPONSIVE MARKET TICKER BAR */}
             {selectedPool && selectedVenue && (
-              <div className="flex h-[56px] shrink-0 items-center justify-between gap-3 bg-[var(--rl-panel)] px-4">
-                <div className="flex min-w-0 items-center gap-5">
-                  <div className="flex items-center gap-2.5">
+              <div className="flex min-h-[56px] shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 bg-[var(--rl-panel)] px-3.5 py-2 sm:h-[56px] sm:flex-nowrap sm:px-4 sm:py-0">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-3.5 gap-y-1 sm:flex-nowrap sm:gap-5">
+                  <div className="flex shrink-0 items-center gap-2">
                     <TokenPairAvatar
                       baseSymbol={selectedPool.baseSymbol}
                       quoteSymbol={selectedPool.quoteSymbol}
@@ -1043,12 +1043,12 @@ export function RangeLabTerminal() {
                       quoteImageUrl={selectedPool.quoteImageUrl}
                       size={28}
                     />
-                    <div>
+                    <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h1 className="text-[15px] font-bold tracking-tight text-[var(--rl-text)]">
+                        <h1 className="whitespace-nowrap text-[15px] font-bold tracking-tight text-[var(--rl-text)]">
                           {selectedPool.baseSymbol}/{selectedPool.quoteSymbol}
                         </h1>
-                        <span className="inline-flex items-center gap-1 rounded bg-[var(--rl-surface)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--rl-text-sec)]">
+                        <span className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded bg-[var(--rl-surface)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--rl-text-sec)]">
                           <span
                             className="h-1.5 w-1.5 rounded-full"
                             style={{ backgroundColor: selectedVenue.dotColor }}
@@ -1061,8 +1061,8 @@ export function RangeLabTerminal() {
                   </div>
 
                   {/* Spot Price + 24h Badge */}
-                  <div className="flex items-baseline gap-2 font-mono tabular-nums">
-                    <span className="text-lg font-bold text-[var(--rl-text)]">
+                  <div className="flex shrink-0 items-baseline gap-2 font-mono tabular-nums">
+                    <span className="text-base font-bold text-[var(--rl-text)] sm:text-lg">
                       {formatPrice(currentSpot)}
                     </span>
                     {selectedPool.priceChange24hPct !== null && (
@@ -1160,9 +1160,9 @@ export function RangeLabTerminal() {
 
             {/* 2B. ADAPTIVE FULL-FLEX HERO CHART STAGE */}
             <div className="flex min-h-[290px] flex-1 flex-col bg-[var(--rl-panel)]">
-              {/* Unified 40px Chart Toolbar */}
-              <div className="flex min-h-[40px] shrink-0 items-center justify-between gap-2 overflow-x-auto border-b border-[var(--rl-border)] px-3.5">
-                <div className="flex shrink-0 items-center gap-2">
+              {/* Unified Responsive Chart Toolbar */}
+              <div className="flex min-h-[40px] shrink-0 flex-wrap items-center justify-between gap-x-2 gap-y-1.5 border-b border-[var(--rl-border)] px-3.5 py-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <div className="inline-flex shrink-0 items-center gap-1">
                     {(
                       [
@@ -1433,8 +1433,8 @@ export function RangeLabTerminal() {
             {/* 2C. BOTTOM TABBED QUANT DOCK (Exchange Positions/Optimizer Architecture) */}
             <div className="flex h-[244px] shrink-0 flex-col bg-[var(--rl-panel)] xl:h-[268px] 2xl:h-[304px]">
               {/* Dock Tab Strip */}
-              <div className="flex h-[38px] shrink-0 items-center justify-between border-b border-[var(--rl-border)] px-3.5">
-                <div className="flex h-full items-center gap-1">
+              <div className="flex h-[38px] shrink-0 items-center justify-between gap-2 border-b border-[var(--rl-border)] px-3.5">
+                <div className="flex h-full min-w-0 flex-1 items-center gap-1 overflow-x-auto">
                   {(
                     [
                       ["grid", `${t.dockGrid} (${windowDays}D)`],
@@ -1455,7 +1455,7 @@ export function RangeLabTerminal() {
                       key={tab}
                       type="button"
                       onClick={() => setDockTab(tab)}
-                      className={`relative flex h-full items-center px-3 text-xs font-semibold transition cursor-pointer ${
+                      className={`relative flex h-full shrink-0 whitespace-nowrap items-center px-2.5 text-xs font-semibold transition cursor-pointer sm:px-3 ${
                         dockTab === tab
                           ? "text-[var(--rl-text)]"
                           : "text-[var(--rl-text-muted)] hover:text-[var(--rl-text)]"
@@ -1494,15 +1494,15 @@ export function RangeLabTerminal() {
                       <table className="w-full text-left font-mono text-xs tabular-nums">
                         <thead className="sticky top-0 bg-[var(--rl-panel)] font-sans text-[10px] uppercase tracking-wider text-[var(--rl-text-muted)]">
                           <tr className="border-b border-[var(--rl-border)]">
-                            <th className="px-4 py-2 font-medium">{t.colBand}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colEff}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colInRange}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colFees}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colApr}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colIl}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colAlpha}</th>
-                            <th className="px-3 py-2 text-right font-medium">{t.colMaxDd}</th>
-                            <th className="px-4 py-2 text-right font-medium">{t.colTier}</th>
+                            <th className="whitespace-nowrap px-3 py-2 font-medium xl:px-4">{t.colBand}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colEff}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colInRange}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colFees}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colApr}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colIl}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colAlpha}</th>
+                            <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.colMaxDd}</th>
+                            <th className="whitespace-nowrap px-3 py-2 text-right font-medium xl:px-4">{t.colTier}</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--rl-border)]">
@@ -1523,8 +1523,8 @@ export function RangeLabTerminal() {
                                     : "hover:bg-[var(--rl-surface)]/70"
                                 }`}
                               >
-                                <td className="px-4 py-2 font-semibold text-[var(--rl-text)]">
-                                  <span className="inline-flex items-center gap-2">
+                                <td className="whitespace-nowrap px-3 py-2 font-semibold text-[var(--rl-text)] xl:px-4">
+                                  <span className="inline-flex items-center gap-1.5">
                                     <span>{row.label}</span>
                                     {row.recommended && (
                                       <span className="rounded bg-[var(--rl-accent-bg)] px-1.5 py-0.5 font-sans text-[9px] font-bold text-[var(--rl-accent)] ring-1 ring-inset ring-[var(--rl-accent-border)]">
@@ -1533,25 +1533,25 @@ export function RangeLabTerminal() {
                                     )}
                                   </span>
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-accent)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-accent)] xl:px-3">
                                   {row.capitalEfficiency.toFixed(1)}×
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-text)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text)] xl:px-3">
                                   {row.inRangePct.toFixed(1)}%
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-pos)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-pos)] xl:px-3">
                                   +{formatUsd(row.feesEarnedUsd)}
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-text)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text)] xl:px-3">
                                   {row.annualizedFeeAprPct >= 300
                                     ? "300%+"
                                     : `${row.annualizedFeeAprPct.toFixed(1)}%`}
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-warn)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-warn)] xl:px-3">
                                   {formatUsd(row.endingIlUsd)}
                                 </td>
                                 <td
-                                  className={`px-3 py-2 text-right font-semibold ${
+                                  className={`whitespace-nowrap px-2 py-2 text-right font-semibold xl:px-3 ${
                                     row.netVsHodlUsd >= 0
                                       ? "text-[var(--rl-pos)]"
                                       : "text-[var(--rl-neg)]"
@@ -1560,10 +1560,10 @@ export function RangeLabTerminal() {
                                   {row.netVsHodlUsd >= 0 ? "+" : ""}
                                   {formatUsd(row.netVsHodlUsd)}
                                 </td>
-                                <td className="px-3 py-2 text-right text-[var(--rl-text-sec)]">
+                                <td className="whitespace-nowrap px-2 py-2 text-right text-[var(--rl-text-sec)] xl:px-3">
                                   -{row.maxDrawdownPct.toFixed(1)}%
                                 </td>
-                                <td className="px-4 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)]">
+                                <td className="whitespace-nowrap px-3 py-2 text-right font-sans text-[11px] text-[var(--rl-text-sec)] xl:px-4">
                                   {localizeRiskGrade(row.riskGrade, locale)}
                                 </td>
                               </tr>
@@ -1837,16 +1837,16 @@ export function RangeLabTerminal() {
                         <table className="w-full text-left font-mono text-xs tabular-nums">
                           <thead className="sticky top-0 bg-[var(--rl-panel)] font-sans text-[10px] uppercase tracking-wider text-[var(--rl-text-muted)]">
                             <tr className="border-b border-[var(--rl-border)]">
-                              <th className="px-4 py-2 font-medium">{t.colPoolVenue}</th>
-                              <th className="px-3 py-2 text-right font-medium">{t.depositCap}</th>
-                              <th className="px-3 py-2 text-right font-medium">
+                              <th className="whitespace-nowrap px-3 py-2 font-medium xl:px-4">{t.colPoolVenue}</th>
+                              <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.depositCap}</th>
+                              <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">
                                 {t.entryLbl} / {t.markLbl}
                               </th>
-                              <th className="px-3 py-2 text-right font-medium">
+                              <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">
                                 {t.bandLbl} / {t.slLbl}
                               </th>
-                              <th className="px-3 py-2 text-right font-medium">{t.netPnl}</th>
-                              <th className="px-4 py-2 text-right font-medium">{t.close}</th>
+                              <th className="whitespace-nowrap px-2 py-2 text-right font-medium xl:px-3">{t.netPnl}</th>
+                              <th className="whitespace-nowrap px-3 py-2 text-right font-medium xl:px-4">{t.close}</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-[var(--rl-border)]">
@@ -1989,7 +1989,7 @@ export function RangeLabTerminal() {
                           {formatUsd(backtest.netPnlUsd)}
                         </div>
                         <div className="mt-0.5 truncate font-sans text-[10px] text-[var(--rl-text-sec)]">
-                          HODL{" "}
+                          vs HODL{" "}
                           <span
                             className={`font-mono ${
                               backtest.netVsHodlUsd >= 0
@@ -2316,7 +2316,7 @@ export function RangeLabTerminal() {
                               {t.optimal} ±{optimalPreset.widthPct}%
                             </div>
                             <div className="truncate font-mono text-[10.5px] text-[var(--rl-text-sec)] tabular-nums">
-                              {optimalPreset.inRangePct.toFixed(0)}% · HODL{" "}
+                              {optimalPreset.inRangePct.toFixed(0)}% · vs HODL{" "}
                               {optimalPreset.netVsHodlUsd >= 0 ? "+" : ""}
                               {formatUsd(optimalPreset.netVsHodlUsd)}
                             </div>
