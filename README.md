@@ -4,6 +4,7 @@
 > Built for the **CoinGecko × Superteam Long Tail Hackathon — Trading & Financial Markets Track**.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-rangelab--solana.vercel.app-10B981?logo=vercel)](https://rangelab-solana.vercel.app)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-YouTube%20(2m03s)-FF0000?logo=youtube)](https://youtu.be/WOttCgLogwQ)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs)](https://nextjs.org/)
 [![Solana CLMM](https://img.shields.io/badge/Solana-Orca%20%7C%20Raydium%20CLMM%20%7C%20Meteora-1AD6A5?logo=solana)](https://solana.com/)
 [![CoinGecko Pro OHLCV](https://img.shields.io/badge/Data-CoinGecko%20Onchain%20OHLCV%20%26%20GeckoTerminal-8DC63F)](https://www.coingecko.com/en/api)
